@@ -24,9 +24,29 @@ Número y título en `docs/requerimiento.md`: 1. Crear una reserva
 
 ## Evidencia
 
-- Pruebas nuevas (archivo y nombre de cada una):
+- Pruebas nuevas (archivo y nombre de cada una), todas en [`tests/reservas.test.js`](../tests/reservas.test.js):
+  - `CA-01 una reserva que empieza donde termina otra se crea y responde 201`
+  - `CA-02 una reserva que se cruza con otra de la misma sala responde 409`
+  - `CA-03 más asistentes que la capacidad de la sala responde 409`
+  - `CA-04 una reserva fuera del horario de 08:00 a 18:00 responde 400`
+  - `CA-05 una reserva que no empieza y termina en :00 o :30 responde 400`
+  - `CA-06 una reserva que empieza antes de ahora responde 400`
 - Salida de `npm test` (pega las últimas líneas):
+
+  ```
+  1..9
+  # tests 9
+  # suites 0
+  # pass 9
+  # fail 0
+  # cancelled 0
+  # skipped 0
+  # todo 0
+  # duration_ms 1207.7482
+  ```
+
 - Si una parte no es código (plan de pruebas, documentación): enlace al archivo y cómo lo comprobaste contra el código.
+  - [Plan de pruebas](plan-de-pruebas.md). Claude comparó las entradas y los resultados esperados de CA-01 a CA-06 con `tests/reservas.test.js` y con los mensajes y reglas de `src/reservas.js`: coinciden. `npm test` terminó con `fail 0`.
 
 ## Revisión
 
