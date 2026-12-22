@@ -51,7 +51,7 @@ Número y título en `docs/requerimiento.md`: 1. Crear una reserva
 ## Revisión
 
 - La revisión de seguridad encontró 1 problema medio (el POST no limita el tamaño) y 2 bajos.
-- Acepté y apliqué: límite de 10 KB en el cuerpo del POST y rechazo de los POST que no sean application/json, con una prueba para cada uno.
+- Acepté y apliqué: **Medio** límite de 10 KB en el cuerpo del POST y **Bajo** rechazo de los POST que no sean application/json, con una prueba para cada uno.
 - No acepté por ahora agregar autenticación, porque la especificación no la pide.
 - La respuesta 201 sí devuelve el correo, pero el log no lo muestra. Lo comprobé enviando un POST con genesis@ejemplo.com. No encontró secretos.
 
