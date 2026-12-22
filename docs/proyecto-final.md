@@ -57,4 +57,6 @@ Número y título en `docs/requerimiento.md`: 1. Crear una reserva
 
 ## Qué aprendí
 
-Una o dos frases.
+- Aprendí que escribir pruebas antes me permite saber si el código cumple lo que pedí.
+- Aprendí que lo que no dejo escrito en la especificación, claude lo decide.
+- Aprendí que debe hacer revisión de la seguridad.
