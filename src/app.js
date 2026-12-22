@@ -13,15 +13,29 @@ function responderJson(res, estado, datos) {
   res.end(JSON.stringify(datos));
 }
 
-// Lee el cuerpo JSON de un POST o PUT. Si no es JSON válido, devuelve null.
+const MAX_CUERPO = 10 * 1024; // bytes
+
+// Lee el cuerpo JSON de un POST o PUT. Si no es JSON válido o pasa de MAX_CUERPO, devuelve null.
 async function leerCuerpo(req) {
-  let texto = '';
-  for await (const parte of req) texto += parte;
+  const partes = [];
+  let bytes = 0;
+  // Lo que pasa del máximo se lee y se descarta: cortar la conexión impediría responder.
+  for await (const parte of req) {
+    bytes += parte.length;
+    if (bytes <= MAX_CUERPO) partes.push(parte);
+  }
+  if (bytes > MAX_CUERPO) return null;
   try {
-    return JSON.parse(texto || '{}');
+    return JSON.parse(Buffer.concat(partes).toString('utf8') || '{}');
   } catch {
     return null;
   }
+}
+
+// Exigir application/json obliga al navegador a pedir permiso antes de un POST desde otra web.
+function esJson(req) {
+  const tipo = req.headers['content-type'] || '';
+  return tipo.split(';')[0].trim().toLowerCase() === 'application/json';
 }
 
 function servirArchivo(res, ruta) {
@@ -44,6 +58,9 @@ async function manejar(req, res, ahora) {
     return responderJson(res, 200, listarSalas());
   }
   if (req.method === 'POST' && ruta === '/api/reservas') {
+    if (!esJson(req)) {
+      return responderJson(res, 400, { error: 'El Content-Type debe ser application/json' });
+    }
     const { estado, cuerpo } = crearReserva(await leerCuerpo(req), ahora());
     return responderJson(res, estado, cuerpo);
   }
