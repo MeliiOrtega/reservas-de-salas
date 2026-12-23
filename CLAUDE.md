@@ -15,6 +15,7 @@ Proyecto integrador del curso: una API y una página para reservar salas de reun
 - `src/app.js` exporta `leerCuerpo(req)` (JSON del cuerpo; `null` si no es válido) y `responderJson(res, estado, datos)`.
 - Los errores de la API responden `{ "error": "mensaje" }` en español, con el código HTTP que corresponde (400, 404, 409).
 - `public/index.html` + `public/app.js`: la página, HTML y JS sin framework.
+- Diseño: los valores están en `public/tokens.css`. En `public/styles.css` los colores salen solo de tokens semánticos (sin hexadecimales, `rgb()` ni primitivos). Si falta un color, se agrega en `tokens.css`, para claro y oscuro, con contraste WCAG AA.
 - Las pruebas están en `tests/` y levantan la app en un puerto libre (ver `tests/salas.test.js`).
 
 ## Cómo trabajamos

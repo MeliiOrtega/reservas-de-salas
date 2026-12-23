@@ -1,0 +1,265 @@
+/* Estilos de la página. Los colores salen solo de los tokens semánticos de tokens.css.
+   Primero móvil; lo que cambia en pantallas anchas está al final. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: var(--espacio-pagina);
+  font-family: var(--fuente-base);
+  font-size: var(--texto-cuerpo);
+  line-height: var(--interlinea-normal);
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+  background-image: linear-gradient(180deg, var(--color-fondo-brillo), var(--color-fondo) 24rem);
+  background-repeat: no-repeat;
+}
+
+/* ===== Estructura ===== */
+.pagina {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-seccion);
+  max-width: var(--ancho-pagina);
+  margin-inline: auto;
+}
+
+.tarjeta {
+  min-width: 0;
+  padding: var(--espacio-tarjeta);
+  background: var(--color-superficie);
+  border: var(--borde-fino) solid var(--color-borde);
+  border-radius: var(--radio-tarjeta);
+  box-shadow: var(--sombra-tarjeta);
+}
+
+/* ===== Títulos ===== */
+h1, h2, h3 {
+  line-height: var(--interlinea-ajustada);
+  margin: 0 0 var(--espacio-4);
+}
+
+h1 {
+  width: fit-content;
+  margin-bottom: 0;
+  font-size: var(--texto-h1);
+  font-weight: var(--peso-extra);
+  letter-spacing: -0.02em;
+  color: var(--color-titulo-inicio);
+}
+
+@supports (background-clip: text) {
+  h1 {
+    background-image: linear-gradient(90deg, var(--color-titulo-inicio), var(--color-titulo-fin));
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+h2 {
+  font-size: var(--texto-h2);
+  font-weight: var(--peso-fuerte);
+  color: var(--color-titulo);
+}
+
+h3 {
+  margin-top: var(--espacio-5);
+  margin-bottom: var(--espacio-3);
+  padding-top: var(--espacio-4);
+  border-top: var(--borde-medio) dashed var(--color-borde);
+  font-size: var(--texto-h3);
+  font-weight: var(--peso-fuerte);
+  color: var(--color-titulo);
+}
+
+/* ===== Tabla de salas ===== */
+.tabla-contenedor { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: var(--espacio-3) var(--espacio-2);
+  text-align: left;
+  border-bottom: var(--borde-fino) solid var(--color-borde);
+}
+
+th {
+  font-size: var(--texto-etiqueta);
+  font-weight: var(--peso-fuerte);
+  color: var(--color-etiqueta-texto);
+  background: var(--color-etiqueta-fondo);
+}
+
+th:first-child { border-radius: var(--radio-aviso) 0 0 var(--radio-aviso); }
+th:last-child { border-radius: 0 var(--radio-aviso) var(--radio-aviso) 0; }
+td:first-child { font-weight: var(--peso-medio); }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: var(--color-superficie-suave); }
+
+/* ===== Formularios ===== */
+.formulario {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-campos);
+}
+
+label {
+  display: grid;
+  gap: var(--espacio-etiqueta);
+  min-width: 0;
+  font-size: var(--texto-etiqueta);
+  font-weight: var(--peso-medio);
+  color: var(--color-texto-suave);
+}
+
+input, select, button {
+  font: inherit;
+  min-height: var(--alto-control);
+}
+
+input, select {
+  width: 100%;
+  min-width: 0;
+  padding: var(--espacio-2) var(--espacio-3);
+  /* 1rem evita que iOS haga zoom al enfocar. */
+  font-size: var(--texto-cuerpo);
+  color: var(--color-texto);
+  background: var(--color-superficie);
+  border: var(--borde-medio) solid var(--color-borde-campo);
+  border-radius: var(--radio-control);
+}
+
+input:hover:not(:disabled),
+select:hover:not(:disabled) {
+  border-color: var(--color-borde-campo-hover);
+  background: var(--color-superficie-suave);
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: var(--borde-grueso) solid var(--color-foco);
+  outline-offset: var(--borde-medio);
+}
+
+input:disabled,
+select:disabled {
+  color: var(--color-deshabilitado-texto);
+  background: var(--color-deshabilitado-fondo);
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+/* ===== Botones ===== */
+.boton {
+  width: 100%;
+  padding: var(--espacio-3) var(--espacio-5);
+  font-weight: var(--peso-fuerte);
+  border: var(--borde-medio) solid transparent;
+  border-radius: var(--radio-boton);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.boton-primario {
+  color: var(--color-texto-sobre-primario);
+  background: linear-gradient(90deg, var(--color-primario-inicio), var(--color-primario-fin)) border-box;
+  box-shadow: var(--sombra-boton);
+}
+
+.boton-primario:hover:not(:disabled) {
+  background-image: linear-gradient(90deg, var(--color-primario-hover-inicio), var(--color-primario-hover-fin));
+  box-shadow: var(--sombra-boton-hover);
+  transform: translateY(-2px);
+}
+
+.boton-secundario {
+  color: var(--color-secundario-texto);
+  background: var(--color-superficie);
+  border-color: var(--color-secundario-borde);
+}
+
+.boton-secundario:hover:not(:disabled) {
+  background: var(--color-secundario-fondo-hover);
+  transform: translateY(-2px);
+}
+
+.boton:active:not(:disabled) { transform: translateY(0); }
+
+.boton:disabled {
+  color: var(--color-deshabilitado-texto);
+  background: var(--color-deshabilitado-fondo);
+  border-color: var(--color-deshabilitado-fondo);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* ===== Mensajes =====
+   app.js reemplaza su className ('' o 'error'): por eso no llevan una clase propia. */
+[role="status"] {
+  margin: var(--espacio-4) 0 0;
+  padding: var(--espacio-3) var(--espacio-4);
+  font-weight: var(--peso-medio);
+  color: var(--color-exito-texto);
+  background: var(--color-exito-fondo);
+  border-left: var(--borde-grueso) solid currentColor;
+  border-radius: var(--radio-aviso);
+  overflow-wrap: anywhere;
+}
+
+[role="status"].error {
+  color: var(--color-error-texto);
+  background: var(--color-error-fondo);
+}
+
+/* Vacío no ocupa espacio, pero sigue en la página para que el lector de pantalla lo anuncie. */
+[role="status"]:empty {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* ===== Horas ocupadas ===== */
+.horas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.horas li {
+  padding: var(--espacio-1) var(--espacio-3);
+  font-size: var(--texto-etiqueta);
+  font-weight: var(--peso-medio);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-etiqueta-texto);
+  background: var(--color-etiqueta-fondo);
+  border: var(--borde-fino) solid var(--color-acento);
+  border-radius: var(--radio-etiqueta);
+}
+
+/* ===== Tabletas y escritorio ===== */
+@media (min-width: 36rem) {
+  .formulario-reservar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .formulario-reservar .boton { grid-column: 1 / -1; }
+}
+
+@media (min-width: 56rem) {
+  .pagina {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+  }
+  .encabezado,
+  .seccion-salas { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton { transition: none; }
+  .boton:hover:not(:disabled) { transform: none; }
+}

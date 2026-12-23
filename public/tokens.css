@@ -1,0 +1,175 @@
+/* Design tokens de Reservas de salas.
+   1) Primitivos: la paleta y las escalas, sin significado.
+   2) Semánticos: para qué se usa cada valor. styles.css solo toma colores de aquí abajo.
+   Modo oscuro: light-dark(claro, oscuro) sigue la preferencia del sistema.
+   Para forzarlo: <html data-theme="dark"> o <html data-theme="light">. */
+
+:root {
+  /* ===== Primitivos: color ===== */
+
+  /* Marca: morado #8E1EA2 (el 600) */
+  --morado-50: #fbf0fd;
+  --morado-100: #f5dcfa;
+  --morado-200: #ebb8f4;
+  --morado-300: #dd8ceb;
+  --morado-400: #c957dc;
+  --morado-500: #ad30c2;
+  --morado-600: #8e1ea2;
+  --morado-700: #751985;
+  --morado-800: #5c1569;
+  --morado-900: #43104d;
+  --morado-950: #2a0a31;
+
+  /* Acentos juveniles */
+  --rosa-300: #ff8cc3;
+  --rosa-600: #c2166a;
+  --rosa-700: #9f0f56;
+  --turquesa-100: #cdfaf3;
+  --turquesa-300: #4fe3cf;
+  --turquesa-800: #07544c;
+  --turquesa-950: #052b27;
+  --sol-400: #ffc933;
+  --sol-700: #8a5a00;
+
+  /* Neutros con un toque morado */
+  --gris-0: #ffffff;
+  --gris-50: #fbf8fd;
+  --gris-100: #f3edf7;
+  --gris-200: #e4dbea;
+  --gris-300: #cfc3d8;
+  --gris-400: #ab9db7;
+  --gris-500: #7c6e89;
+  --gris-600: #625570;
+  --gris-700: #463b52;
+  --gris-800: #2f253b;
+  --gris-850: #221a2c;
+  --gris-900: #1a1322;
+  --gris-950: #110c18;
+
+  /* Error */
+  --rojo-50: #fdecec;
+  --rojo-300: #ff9d9d;
+  --rojo-700: #b3141f;
+  --rojo-950: #3d0a0e;
+
+  /* ===== Primitivos: espaciado (base 4 px) ===== */
+  --espacio-1: 0.25rem;
+  --espacio-2: 0.5rem;
+  --espacio-3: 0.75rem;
+  --espacio-4: 1rem;
+  --espacio-5: 1.5rem;
+  --espacio-6: 2rem;
+  --espacio-7: 3rem;
+
+  /* ===== Primitivos: tipografía ===== */
+  --fuente-inter: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --letra-s: 0.875rem;
+  --letra-m: 1rem;
+  --letra-l: 1.25rem;
+  --letra-xl: 1.5rem;
+  --letra-2xl: clamp(2rem, 1.4rem + 3vw, 3rem);
+  --peso-normal: 400;
+  --peso-medio: 500;
+  --peso-fuerte: 700;
+  --peso-extra: 800;
+  --interlinea-ajustada: 1.15;
+  --interlinea-normal: 1.5;
+
+  /* ===== Primitivos: radios y bordes ===== */
+  --radio-s: 0.5rem;
+  --radio-m: 0.875rem;
+  --radio-l: 1.25rem;
+  --radio-pildora: 999px;
+  --borde-fino: 1px;
+  --borde-medio: 2px;
+  --borde-grueso: 3px;
+
+  /* ===== Primitivos: sombras (solo la forma; el color es semántico) ===== */
+  --forma-sombra-s: 0 2px 8px;
+  --forma-sombra-m: 0 8px 24px;
+  --forma-sombra-l: 0 12px 32px;
+
+  /* ===== Semánticos: color ===== */
+  color-scheme: light dark;
+
+  --color-fondo: light-dark(var(--gris-50), var(--gris-950));
+  --color-fondo-brillo: light-dark(var(--morado-100), var(--morado-950));
+  --color-superficie: light-dark(var(--gris-0), var(--gris-900));
+  --color-superficie-suave: light-dark(var(--morado-50), var(--gris-850));
+
+  --color-texto: light-dark(var(--gris-900), var(--gris-50));
+  --color-texto-suave: light-dark(var(--gris-600), var(--gris-300));
+  --color-titulo: light-dark(var(--morado-800), var(--morado-200));
+  --color-titulo-inicio: light-dark(var(--morado-600), var(--morado-300));
+  --color-titulo-fin: light-dark(var(--rosa-600), var(--rosa-300));
+
+  --color-borde: light-dark(var(--gris-200), var(--gris-800));
+  --color-borde-campo: light-dark(var(--gris-500), var(--gris-500));
+  --color-borde-campo-hover: light-dark(var(--morado-600), var(--morado-300));
+  --color-foco: light-dark(var(--morado-600), var(--sol-400));
+
+  --color-primario-inicio: var(--morado-600);
+  --color-primario-fin: var(--rosa-600);
+  --color-primario-hover-inicio: var(--morado-800);
+  --color-primario-hover-fin: var(--rosa-700);
+  --color-texto-sobre-primario: var(--gris-0);
+
+  --color-secundario-texto: light-dark(var(--morado-700), var(--morado-200));
+  --color-secundario-borde: light-dark(var(--morado-600), var(--morado-300));
+  --color-secundario-fondo-hover: light-dark(var(--morado-100), var(--morado-900));
+
+  --color-deshabilitado-fondo: light-dark(var(--gris-200), var(--gris-800));
+  --color-deshabilitado-texto: light-dark(var(--gris-700), var(--gris-300));
+
+  --color-exito-fondo: light-dark(var(--turquesa-100), var(--turquesa-950));
+  --color-exito-texto: light-dark(var(--turquesa-800), var(--turquesa-300));
+  --color-error-fondo: light-dark(var(--rojo-50), var(--rojo-950));
+  --color-error-texto: light-dark(var(--rojo-700), var(--rojo-300));
+
+  --color-acento: light-dark(var(--sol-700), var(--sol-400));
+  --color-etiqueta-fondo: light-dark(var(--morado-100), var(--morado-900));
+  --color-etiqueta-texto: light-dark(var(--morado-800), var(--morado-100));
+
+  --color-sombra: light-dark(rgb(67 16 77 / 0.12), rgb(0 0 0 / 0.45));
+  --color-sombra-primario: light-dark(rgb(142 30 162 / 0.35), rgb(201 87 220 / 0.3));
+
+  /* ===== Semánticos: espaciado ===== */
+  --espacio-pagina: var(--espacio-4);
+  --espacio-seccion: var(--espacio-5);
+  --espacio-tarjeta: var(--espacio-4);
+  --espacio-campos: var(--espacio-4);
+  --espacio-etiqueta: var(--espacio-1);
+  --ancho-pagina: 60rem;
+  --alto-control: 2.75rem;
+
+  /* ===== Semánticos: tipografía ===== */
+  --fuente-base: var(--fuente-inter);
+  --texto-cuerpo: var(--letra-m);
+  --texto-etiqueta: var(--letra-s);
+  --texto-h1: var(--letra-2xl);
+  --texto-h2: var(--letra-xl);
+  --texto-h3: var(--letra-l);
+
+  /* ===== Semánticos: radios ===== */
+  --radio-control: var(--radio-m);
+  --radio-tarjeta: var(--radio-l);
+  --radio-boton: var(--radio-pildora);
+  --radio-etiqueta: var(--radio-pildora);
+  --radio-aviso: var(--radio-s);
+
+  /* ===== Semánticos: sombras ===== */
+  --sombra-tarjeta: var(--forma-sombra-m) var(--color-sombra);
+  --sombra-boton: var(--forma-sombra-s) var(--color-sombra-primario);
+  --sombra-boton-hover: var(--forma-sombra-l) var(--color-sombra-primario);
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* En pantallas anchas hay más aire. */
+@media (min-width: 48rem) {
+  :root {
+    --espacio-pagina: var(--espacio-6);
+    --espacio-tarjeta: var(--espacio-6);
+  }
+}

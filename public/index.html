@@ -4,22 +4,58 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reservas de salas</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #222; }
-    table { border-collapse: collapse; width: 100%; }
-    th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #ddd; }
-    .error { color: #a00; }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <h1>Reservas de salas</h1>
-  <h2>Salas</h2>
-  <table>
-    <thead><tr><th>Sala</th><th>Capacidad</th><th>Piso</th></tr></thead>
-    <tbody id="salas"></tbody>
-  </table>
-  <p id="mensaje" role="status"></p>
-  <!-- Aquí va el formulario para reservar (función 4 de docs/requerimiento.md). -->
+  <main class="pagina">
+    <header class="encabezado">
+      <h1>Reservas de salas</h1>
+    </header>
+
+    <section class="tarjeta seccion-salas">
+      <h2>Salas</h2>
+      <div class="tabla-contenedor">
+        <table>
+          <thead><tr><th>Sala</th><th>Capacidad</th><th>Piso</th></tr></thead>
+          <tbody id="salas"></tbody>
+        </table>
+      </div>
+      <p id="mensaje" role="status"></p>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Reservar</h2>
+      <!-- Valida la API (docs/specs/004): por eso los campos no usan type="email" ni type="number". -->
+      <form id="form-reservar" class="formulario formulario-reservar">
+        <label>Sala <select id="sala" name="sala"></select></label>
+        <label>Fecha <input id="fecha" name="fecha" type="date"></label>
+        <label>Inicio <select id="horaInicio" name="horaInicio"></select></label>
+        <label>Fin <select id="horaFin" name="horaFin"></select></label>
+        <label>Nombre <input id="nombre" name="nombre" autocomplete="off"></label>
+        <label>Correo <input id="correo" name="correo" inputmode="email" autocomplete="off"></label>
+        <label>Asistentes <input id="asistentes" name="asistentes" inputmode="numeric"></label>
+        <button type="submit" class="boton boton-primario">Reservar</button>
+      </form>
+      <p id="mensaje-reservar" role="status"></p>
+
+      <h3>Horas ocupadas</h3>
+      <ul id="ocupadas" class="horas" aria-live="polite"></ul>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Cancelar una reserva</h2>
+      <form id="form-cancelar" class="formulario">
+        <label>Número de reserva <input id="reservaId" name="reservaId" inputmode="numeric" required></label>
+        <label>Correo <input id="correoCancelar" name="correoCancelar" inputmode="email" autocomplete="off"></label>
+        <button type="submit" class="boton boton-secundario">Cancelar reserva</button>
+      </form>
+      <p id="mensaje-cancelar" role="status"></p>
+    </section>
+  </main>
   <script src="app.js"></script>
 </body>
 </html>
