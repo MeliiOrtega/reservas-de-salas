@@ -3,7 +3,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const { listarSalas } = require('./salas');
-const { crearReserva, verReservas } = require('./reservas');
+const { crearReserva, verReservas, cancelarReserva } = require('./reservas');
 
 const CARPETA_PUBLICA = path.join(__dirname, '..', 'public');
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' };
@@ -15,7 +15,7 @@ function responderJson(res, estado, datos) {
 
 const MAX_CUERPO = 10 * 1024; // bytes
 
-// Lee el cuerpo JSON de un POST o PUT. Si no es JSON válido o pasa de MAX_CUERPO, devuelve null.
+// Lee el cuerpo JSON de un POST, PUT o DELETE. Si no es JSON válido o pasa de MAX_CUERPO, devuelve null.
 async function leerCuerpo(req) {
   const partes = [];
   let bytes = 0;
@@ -67,6 +67,14 @@ async function manejar(req, res, ahora) {
       return responderJson(res, 400, { error: 'El Content-Type debe ser application/json' });
     }
     const { estado, cuerpo } = crearReserva(await leerCuerpo(req), ahora());
+    return responderJson(res, estado, cuerpo);
+  }
+  const unaReserva = ruta.match(/^\/api\/reservas\/([^/]+)$/);
+  if (req.method === 'DELETE' && unaReserva) {
+    if (!esJson(req)) {
+      return responderJson(res, 400, { error: 'El Content-Type debe ser application/json' });
+    }
+    const { estado, cuerpo } = cancelarReserva(unaReserva[1], await leerCuerpo(req), ahora());
     return responderJson(res, estado, cuerpo);
   }
   if (ruta.startsWith('/api/')) {

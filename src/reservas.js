@@ -19,6 +19,8 @@ const DIAS_MAX = 30;
 
 const aMinutos = (hora) => Number(hora.slice(0, 2)) * 60 + Number(hora.slice(3));
 const error = (estado, mensaje) => ({ estado, cuerpo: { error: mensaje } });
+// Hora local de America/Guayaquil (UTC-5).
+const momentoDe = (fecha, hora) => new Date(`${fecha}T${hora}:00-05:00`);
 
 function fechaValida(fecha) {
   if (typeof fecha !== 'string' || !FECHA.test(fecha)) return false;
@@ -53,8 +55,7 @@ function crearReserva(datos, ahora) {
   if (inicio % 30 !== 0 || fin % 30 !== 0) return error(400, 'La reserva debe empezar y terminar en :00 o :30');
   if (fin - inicio < 30 || fin - inicio > 240) return error(400, 'La reserva debe durar entre 30 minutos y 4 horas');
 
-  // Hora local de America/Guayaquil (UTC-5).
-  const momentoInicio = new Date(`${fecha}T${horaInicio}:00-05:00`);
+  const momentoInicio = momentoDe(fecha, horaInicio);
   if (momentoInicio <= ahora) return error(400, 'No se puede reservar en el pasado');
   if (momentoInicio > new Date(ahora.getTime() + DIAS_MAX * 24 * 60 * 60 * 1000)) {
     return error(400, `Solo se puede reservar hasta ${DIAS_MAX} días adelante`);
@@ -86,4 +87,26 @@ function verReservas(idSala, fecha) {
   return { estado: 200, cuerpo: { salaId: sala.id, fecha, reservas: ocupadas } };
 }
 
-module.exports = { reservas, limpiarReservas, crearReserva, verReservas };
+// Cancela (borra) una reserva si el correo es el de quien reservó. `idReserva` es el texto de la ruta.
+// Orden de errores: cuerpo → correo → reserva y correo → ya empezó.
+function cancelarReserva(idReserva, datos, ahora) {
+  if (datos === null || typeof datos !== 'object' || Array.isArray(datos)) {
+    return error(400, 'El cuerpo debe ser un JSON válido');
+  }
+  const { correo } = datos;
+  if (typeof correo !== 'string' || !CORREO.test(correo)) return error(400, 'El correo no es válido');
+
+  // El mismo 404 si no existe o el correo es otro: no revela qué reservas hay.
+  const posicion = reservas.findIndex(
+    (r) => String(r.id) === idReserva && r.correo.toLowerCase() === correo.toLowerCase()
+  );
+  if (posicion === -1) return error(404, `No hay una reserva ${idReserva} con ese correo`);
+
+  const { id, fecha, horaInicio } = reservas[posicion];
+  if (momentoDe(fecha, horaInicio) <= ahora) return error(409, 'No se puede cancelar una reserva que ya empezó');
+
+  reservas.splice(posicion, 1);
+  return { estado: 200, cuerpo: { mensaje: 'Reserva cancelada', id } };
+}
+
+module.exports = { reservas, limpiarReservas, crearReserva, verReservas, cancelarReserva };
