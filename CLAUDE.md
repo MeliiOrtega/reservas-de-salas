@@ -24,7 +24,7 @@ Proyecto integrador del curso: una API y una página para reservar salas de reun
 - Cada criterio de aceptación tiene al menos una prueba que lo comprueba, y el nombre de la prueba nombra el criterio (por ejemplo `CA-03`).
 - Pruebas primero: se escriben, se ven fallar (rojo) y después se implementa hasta verde.
 - No cambies pruebas que ya existían para que pasen: si una falla, explica por qué.
-- Trabajamos en `main`, sin ramas.
+- Flujo de una función: `/especificar-funcion`, el usuario aprueba la especificación, agente `backend` (primero solo pruebas, se detiene en rojo; después implementar), agente `revisor`, y el usuario hace el commit. `/flujo-funcion` dice en qué paso va.
 - Un hook corre `npm test` después de cada edición. El archivo `.env` no se lee ni se edita.
 - Nada de datos reales de personas: en pruebas y ejemplos, datos inventados (`ana@ejemplo.com`).
-- La entrega es `docs/proyecto-final.md`.
+- Trabajamos en `main`, sin ramas. La entrega es `docs/proyecto-final.md`.

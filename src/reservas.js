@@ -72,4 +72,18 @@ function crearReserva(datos, ahora) {
   return { estado: 201, cuerpo: { mensaje: 'Reserva creada', ...reserva } };
 }
 
-module.exports = { reservas, limpiarReservas, crearReserva };
+// Horas ocupadas de una sala en un día, sin datos de quién reservó. `idSala` es el texto de la ruta.
+// Orden de errores: fecha → sala.
+function verReservas(idSala, fecha) {
+  if (!fechaValida(fecha)) return error(400, 'La fecha debe tener el formato AAAA-MM-DD');
+  const sala = /^\d+$/.test(idSala) ? buscarSala(idSala) : null;
+  if (!sala) return error(404, `La sala ${idSala} no existe`);
+
+  const ocupadas = reservas
+    .filter((r) => r.salaId === sala.id && r.fecha === fecha)
+    .map(({ horaInicio, horaFin }) => ({ horaInicio, horaFin }))
+    .sort((a, b) => aMinutos(a.horaInicio) - aMinutos(b.horaInicio));
+  return { estado: 200, cuerpo: { salaId: sala.id, fecha, reservas: ocupadas } };
+}
+
+module.exports = { reservas, limpiarReservas, crearReserva, verReservas };
